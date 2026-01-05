@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT Kala Waro Amalindo | Toko Kelontong & Minimarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --neon: #39FF14;
+            --font-display: 'Anton', sans-serif;
+            --font-body: 'Work Sans', sans-serif;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--neon);
+            color: var(--black);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.1em;
+            color: var(--white);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--neon);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           HERO SECTION - MASSIVE TEXT CLIP
+        ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .hero-text-clip {
+            font-family: var(--font-display);
+            font-size: clamp(10vw, 18vw, 22vw);
+            line-height: 0.85;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            background: url('https://ik.imagekit.io/xcl991/minimarket%20(6).jpg') center/cover;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            animation: textPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes textPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+
+        .hero-subtitle {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--neon);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--white), transparent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ============================================
+           MARQUEE SECTION
+        ============================================ */
+        .marquee-section {
+            padding: 2rem 0;
+            background: var(--neon);
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-content {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 4rem);
+            text-transform: uppercase;
+            color: var(--black);
+            white-space: nowrap;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .marquee-item::after {
+            content: '●';
+            font-size: 0.5em;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ============================================
+           ABOUT SECTION
+        ============================================ */
+        .about {
+            padding: 10rem 5%;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-text-giant {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .about-text-giant .outline {
+            -webkit-text-stroke: 2px var(--white);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text-giant .neon {
+            color: var(--neon);
+        }
+
+        .about-description {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .about-image-container {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image:hover {
+            filter: grayscale(0%);
+        }
+
+        .about-image-text {
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--neon);
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+        }
+
+        /* ============================================
+           SERVICES - VERTICAL TEXT
+        ============================================ */
+        .services {
+            padding: 10rem 5%;
+            position: relative;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .services-title {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 15vw, 12rem);
+            text-transform: uppercase;
+            line-height: 0.85;
+        }
+
+        .services-title .line-1 {
+            display: block;
+            -webkit-text-stroke: 2px var(--white);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .services-title .line-2 {
+            display: block;
+            color: var(--neon);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--neon);
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+            z-index: 0;
+        }
+
+        .service-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            color: var(--black);
+        }
+
+        .service-number {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            line-height: 1;
+            opacity: 0.1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover .service-number {
+            opacity: 0.3;
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-name {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .service-desc {
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        .service-card:hover .service-desc {
+            opacity: 1;
+        }
+
+        /* ============================================
+           PORTFOLIO - OVERLAPPING TEXT
+        ============================================ */
+        .portfolio {
+            padding: 10rem 5%;
+            background: var(--black);
+        }
+
+        .portfolio-header {
+            margin-bottom: 6rem;
+            position: relative;
+        }
+
+        .portfolio-title {
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 20vw, 18rem);
+            text-transform: uppercase;
+            line-height: 0.8;
+            text-align: center;
+        }
+
+        .portfolio-title .word-1 {
+            display: block;
+            -webkit-text-stroke: 3px var(--white);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .portfolio-title .word-2 {
+            display: block;
+            color: var(--white);
+            margin-top: -0.2em;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-item:nth-child(1) {
+            grid-column: span 7;
+            grid-row: span 2;
+        }
+
+        .portfolio-item:nth-child(2) {
+            grid-column: span 5;
+        }
+
+        .portfolio-item:nth-child(3) {
+            grid-column: span 5;
+        }
+
+        .portfolio-item:nth-child(4) {
+            grid-column: span 6;
+        }
+
+        .portfolio-item:nth-child(5) {
+            grid-column: span 6;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.6s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            text-transform: uppercase;
+            color: var(--neon);
+        }
+
+        .portfolio-item-category {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-top: 0.5rem;
+        }
+
+        /* ============================================
+           CONTACT - EXTREME TYPOGRAPHY
+        ============================================ */
+        .contact {
+            padding: 10rem 5%;
+            background: var(--neon);
+            color: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: clamp(20vw, 40vw, 50vw);
+            text-transform: uppercase;
+            opacity: 0.1;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .contact-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 8rem);
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        .contact-title .line {
+            display: block;
+        }
+
+        .contact-title .line-outline {
+            -webkit-text-stroke: 2px var(--black);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .contact-item-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item-value {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .contact-item-value a {
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-value a:hover {
+            color: var(--neon);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--black);
+            border: none;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+        }
+
+        .form-input:focus {
+            box-shadow: inset 0 0 0 2px var(--neon);
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            padding: 1.5rem 3rem;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .form-submit:hover::before {
+            left: 0;
+        }
+
+        .form-submit span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-submit:hover span {
+            color: var(--black);
+        }
+
+        /* ============================================
+           FOOTER - STACKED TEXT
+        ============================================ */
+        .footer {
+            padding: 6rem 5% 3rem;
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+
+        .footer-brand {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            line-height: 0.9;
+        }
+
+        .footer-logo .line-1 {
+            -webkit-text-stroke: 1px var(--white);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-logo .line-2 {
+            color: var(--neon);
+        }
+
+        .footer-description {
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.6;
+            line-height: 1.8;
+        }
+
+        .footer-column h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--neon);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--neon);
+            padding-left: 0.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-legal {
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+
+        .footer-legal span {
+            margin: 0 0.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-social a {
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            opacity: 1;
+            color: var(--neon);
+        }
+
+        /* ============================================
+           TEXT SCRAMBLE ANIMATION
+        ============================================ */
+        .scramble-text {
+            display: inline-block;
+        }
+
+        .scramble-text .char {
+            display: inline-block;
+            transition: transform 0.1s ease;
+        }
+
+        /* ============================================
+           REVEAL ANIMATIONS
+        ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-text {
+            overflow: hidden;
+        }
+
+        .reveal-text span {
+            display: inline-block;
+            transform: translateY(100%);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-text.active span {
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           FLOATING TEXT ELEMENTS
+        ============================================ */
+        .floating-text {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-family: var(--font-display);
+            font-size: clamp(10rem, 30vw, 25rem);
+            text-transform: uppercase;
+            opacity: 0.02;
+            white-space: nowrap;
+        }
+
+        .floating-text.left {
+            left: -10%;
+            top: 30%;
+            transform: rotate(-90deg);
+        }
+
+        .floating-text.right {
+            right: -10%;
+            top: 60%;
+            transform: rotate(90deg);
+        }
+
+        /* ============================================
+           CURSOR FOLLOWER
+        ============================================ */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor.hover {
+            width: 50px;
+            height: 50px;
+            background: rgba(57, 255, 20, 0.1);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.5s ease;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu a {
+                font-size: 2rem;
+                font-family: var(--font-display);
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image-text {
+                writing-mode: horizontal-tb;
+                bottom: -1rem;
+                right: auto;
+                left: 0;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item:nth-child(n) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .cursor {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .hero-subtitle {
+                bottom: 20%;
+                font-size: 0.75rem;
+            }
+
+            .about, .services, .portfolio, .contact {
+                padding: 5rem 5%;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .floating-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .marquee-item {
+                font-size: 1.5rem;
+                padding: 0 1rem;
+            }
+
+            .service-card {
+                padding: 2rem;
+                min-height: 280px;
+            }
+
+            .contact-item {
+                padding: 1.5rem;
+            }
+
+            .form-input {
+                padding: 1.2rem;
+            }
+        }
+
+        /* ============================================
+           LOADING ANIMATION
+        ============================================ */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 8vw, 6rem);
+            text-transform: uppercase;
+            overflow: hidden;
+        }
+
+        .loader-text span {
+            display: inline-block;
+            animation: loaderReveal 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        @keyframes loaderReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-text" id="loaderText"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Floating Background Text -->
+    <div class="floating-text left">KELONTONG</div>
+    <div class="floating-text right">MINIMARKET</div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">PT KALA WARO AMALINDO</a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#portfolio">Galeri</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-text-clip" id="heroText">KALA WARO</h1>
+        <p class="hero-subtitle">Toko Kelontong & Minimarket</p>
+        <div class="hero-scroll">Scroll</div>
+    </section>
+
+    <!-- Marquee Section -->
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span class="marquee-item">Sembako</span>
+                <span class="marquee-item">Makanan & Minuman</span>
+                <span class="marquee-item">Kebutuhan Rumah Tangga</span>
+                <span class="marquee-item">Snack & Camilan</span>
+                <span class="marquee-item">Produk Segar</span>
+                <span class="marquee-item">Perlengkapan Sehari-hari</span>
+            </div>
+            <div class="marquee-content">
+                <span class="marquee-item">Sembako</span>
+                <span class="marquee-item">Makanan & Minuman</span>
+                <span class="marquee-item">Kebutuhan Rumah Tangga</span>
+                <span class="marquee-item">Snack & Camilan</span>
+                <span class="marquee-item">Produk Segar</span>
+                <span class="marquee-item">Perlengkapan Sehari-hari</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-content reveal">
+                <h2 class="about-text-giant">
+                    <span class="outline">TOKO</span>
+                    <span>KELONTONG</span>
+                    <span class="neon">TERPERCAYA</span>
+                </h2>
+                <p class="about-description">
+                    PT Kala Waro Amalindo adalah toko kelontong dan minimarket yang berlokasi di Jakarta Selatan.
+                    Kami menyediakan berbagai macam kebutuhan sehari-hari dengan harga terjangkau dan kualitas terjamin.
+                </p>
+                <p class="about-description">
+                    Dengan komitmen untuk memberikan pelayanan terbaik, kami hadir untuk memenuhi kebutuhan
+                    belanja harian Anda dengan produk yang lengkap dan berkualitas.
+                </p>
+            </div>
+            <div class="about-image-container reveal">
+                <img src="https://ik.imagekit.io/xcl991/minimarket%20(1).jpeg"
+                     alt="Toko Kala Waro Amalindo"
+                     class="about-image">
+                <span class="about-image-text">Jakarta</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-header reveal">
+            <h2 class="services-title">
+                <span class="line-1">PRODUK</span>
+                <span class="line-2">KAMI</span>
+            </h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <span class="service-number">01</span>
+                <div class="service-content">
+                    <h3 class="service-name">Sembako</h3>
+                    <p class="service-desc">Beras, minyak goreng, gula, tepung, dan berbagai kebutuhan pokok lainnya dengan harga bersaing.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-number">02</span>
+                <div class="service-content">
+                    <h3 class="service-name">Makanan & Minuman</h3>
+                    <p class="service-desc">Aneka makanan kemasan, minuman segar, dan berbagai pilihan produk makanan dan minuman lainnya.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-number">03</span>
+                <div class="service-content">
+                    <h3 class="service-name">Snack & Camilan</h3>
+                    <p class="service-desc">Berbagai macam snack, keripik, kue kering, dan camilan lezat untuk keluarga Anda.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-number">04</span>
+                <div class="service-content">
+                    <h3 class="service-name">Perlengkapan Rumah</h3>
+                    <p class="service-desc">Peralatan dan perlengkapan rumah tangga untuk kebutuhan sehari-hari keluarga Anda.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-number">05</span>
+                <div class="service-content">
+                    <h3 class="service-name">Produk Kebersihan</h3>
+                    <p class="service-desc">Sabun, deterjen, pembersih lantai, dan berbagai produk kebersihan berkualitas.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-number">06</span>
+                <div class="service-content">
+                    <h3 class="service-name">Kebutuhan Harian</h3>
+                    <p class="service-desc">Berbagai kebutuhan harian lainnya untuk melengkapi keperluan rumah tangga Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-header reveal">
+            <h2 class="portfolio-title">
+                <span class="word-1">GALERI</span>
+                <span class="word-2">TOKO</span>
+            </h2>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item reveal">
+                <img src="https://ik.imagekit.io/xcl991/minimarket%20(6).jpg"
+                     alt="Tampilan Toko"
+                     class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-item-title">Tampilan Toko</h3>
+                    <span class="portfolio-item-category">Eksterior</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://ik.imagekit.io/xcl991/minimarket%20(1).jpg"
+                     alt="Area Dalam Toko"
+                     class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-item-title">Area Dalam</h3>
+                    <span class="portfolio-item-category">Interior</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://ik.imagekit.io/xcl991/minimarket%20(4).jpg"
+                     alt="Rak Produk"
+                     class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-item-title">Rak Produk</h3>
+                    <span class="portfolio-item-category">Display</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://ik.imagekit.io/xcl991/minimarket%20(5).jpg"
+                     alt="Area Kasir"
+                     class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-item-title">Area Kasir</h3>
+                    <span class="portfolio-item-category">Pelayanan</span>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://ik.imagekit.io/xcl991/minimarket%20(1).webp"
+                     alt="Suasana Belanja"
+                     class="portfolio-image">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-item-title">Suasana Belanja</h3>
+                    <span class="portfolio-item-category">Pengalaman</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-bg-text">HALO</div>
+        <div class="contact-container">
+            <div class="contact-header reveal">
+                <h2 class="contact-title">
+                    <span class="line line-outline">HUBUNGI</span>
+                    <span class="line">KAMI</span>
+                    <span class="line line-outline">SEKARANG</span>
+                </h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item reveal">
+                        <span class="contact-item-label">Alamat</span>
+                        <p class="contact-item-value">NIFARRO PARK, ITS TOWER Lantai 06 Unit 10, Jl. Raya Pasar Minggu No. 18, Pejaten Timur, Pasar Minggu, Jakarta Selatan 12510</p>
+                    </div>
+                    <div class="contact-item reveal">
+                        <span class="contact-item-label">Email</span>
+                        <p class="contact-item-value">
+                            <a href="mailto:pt.kalawaroamalindo@gmail.com">pt.kalawaroamalindo@gmail.com</a>
+                        </p>
+                    </div>
+                    <div class="contact-item reveal">
+                        <span class="contact-item-label">Telepon</span>
+                        <p class="contact-item-value">
+                            <a href="tel:+6282382466325">+62 823 8246 6325</a>
+                        </p>
+                    </div>
+                    <div class="contact-item reveal">
+                        <span class="contact-item-label">NIB</span>
+                        <p class="contact-item-value">0812230099996</p>
+                    </div>
+                </div>
+                <form class="contact-form reveal">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Subjek">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" placeholder="Pesan Anda" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <span>Kirim Pesan</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <span class="line-1">KALA WARO</span>
+                    <span class="line-2">AMALINDO</span>
+                </div>
+                <p class="footer-description">
+                    PT Kala Waro Amalindo adalah toko kelontong dan minimarket terpercaya yang menyediakan
+                    berbagai kebutuhan sehari-hari dengan harga terjangkau dan pelayanan terbaik.
+                </p>
+            </div>
+            <div class="footer-column">
+                <h4>Navigasi</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#services">Produk</a></li>
+                    <li><a href="#portfolio">Galeri</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Produk</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sembako</a></li>
+                    <li><a href="#">Makanan & Minuman</a></li>
+                    <li><a href="#">Snack & Camilan</a></li>
+                    <li><a href="#">Perlengkapan Rumah</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Kontak</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:pt.kalawaroamalindo@gmail.com">Email Kami</a></li>
+                    <li><a href="tel:+6282382466325">Hubungi Kami</a></li>
+                    <li><a href="#">Jakarta Selatan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="privacy-policy.html">Kebijakan Privasi</a></li>
+                    <li><a href="terms-of-service.html">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                &copy; 2024 PT Kala Waro Amalindo <span>|</span> NIB: 0812230099996 <span>|</span> <a href="privacy-policy.html" style="opacity: 0.6; color: inherit;">Kebijakan Privasi</a> <span>|</span> <a href="terms-of-service.html" style="opacity: 0.6; color: inherit;">Syarat & Ketentuan</a>
+            </div>
+            <div class="footer-social">
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // LOADER ANIMATION
+        // ============================================
+        const loaderText = document.getElementById('loaderText');
+        const loader = document.querySelector('.loader');
+        const loaderWord = 'KALA WARO';
+
+        loaderWord.split('').forEach((char, i) => {
+            const span = document.createElement('span');
+            span.textContent = char;
+            span.style.animationDelay = `${i * 0.1}s`;
+            loaderText.appendChild(span);
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1500);
+        });
+
+        // ============================================
+        // CUSTOM CURSOR
+        // ============================================
+        const cursor = document.getElementById('cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .service-card, .portfolio-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // ============================================
+        // MOBILE NAVIGATION
+        // ============================================
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ============================================
+        // TEXT SCRAMBLE EFFECT
+        // ============================================
+        class TextScramble {
+            constructor(el) {
+                this.el = el;
+                this.chars = '!<>-_\\/[]{}—=+*^?#________';
+                this.update = this.update.bind(this);
+            }
+
+            setText(newText) {
+                const oldText = this.el.innerText;
+                const length = Math.max(oldText.length, newText.length);
+                const promise = new Promise((resolve) => this.resolve = resolve);
+                this.queue = [];
+                for (let i = 0; i < length; i++) {
+                    const from = oldText[i] || '';
+                    const to = newText[i] || '';
+                    const start = Math.floor(Math.random() * 40);
+                    const end = start + Math.floor(Math.random() * 40);
+                    this.queue.push({ from, to, start, end });
+                }
+                cancelAnimationFrame(this.frameRequest);
+                this.frame = 0;
+                this.update();
+                return promise;
+            }
+
+            update() {
+                let output = '';
+                let complete = 0;
+                for (let i = 0, n = this.queue.length; i < n; i++) {
+                    let { from, to, start, end, char } = this.queue[i];
+                    if (this.frame >= end) {
+                        complete++;
+                        output += to;
+                    } else if (this.frame >= start) {
+                        if (!char || Math.random() < 0.28) {
+                            char = this.chars[Math.floor(Math.random() * this.chars.length)];
+                            this.queue[i].char = char;
+                        }
+                        output += `<span class="scramble-char">${char}</span>`;
+                    } else {
+                        output += from;
+                    }
+                }
+                this.el.innerHTML = output;
+                if (complete === this.queue.length) {
+                    this.resolve();
+                } else {
+                    this.frameRequest = requestAnimationFrame(this.update);
+                    this.frame++;
+                }
+            }
+        }
+
+        // Apply scramble effect to hero text on hover
+        const heroText = document.getElementById('heroText');
+        const scrambler = new TextScramble(heroText);
+        const phrases = ['KALA WARO', 'MINIMARKET', 'KELONTONG', 'TERPERCAYA'];
+        let counter = 0;
+
+        heroText.addEventListener('mouseenter', () => {
+            counter = (counter + 1) % phrases.length;
+            scrambler.setText(phrases[counter]);
+        });
+
+        // ============================================
+        // REVEAL ON SCROLL
+        // ============================================
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // PARALLAX FLOATING TEXT
+        // ============================================
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const floatingTexts = document.querySelectorAll('.floating-text');
+
+            floatingTexts.forEach((text, index) => {
+                const speed = index === 0 ? 0.3 : 0.2;
+                text.style.transform = `${text.classList.contains('left') ? 'rotate(-90deg)' : 'rotate(90deg)'} translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // ============================================
+        // FORM HANDLING
+        // ============================================
+        const contactForm = document.querySelector('.contact-form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const submitBtn = contactForm.querySelector('.form-submit span');
+            const originalText = submitBtn.textContent;
+
+            submitBtn.textContent = 'MENGIRIM...';
+
+            setTimeout(() => {
+                submitBtn.textContent = 'PESAN TERKIRIM!';
+                contactForm.reset();
+
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                }, 2000);
+            }, 1500);
+        });
+
+        // ============================================
+        // KINETIC TYPOGRAPHY - Mouse Follow
+        // ============================================
+        const heroSection = document.querySelector('.hero');
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+            heroText.style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+            heroText.style.transform = 'translate(0, 0)';
+        });
+
+        // ============================================
+        // PORTFOLIO IMAGE TILT
+        // ============================================
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                item.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+            });
+
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'perspective(1000px) rotateY(0) rotateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
